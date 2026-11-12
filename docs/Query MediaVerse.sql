@@ -2,7 +2,7 @@
 -- Host:                         127.0.0.1
 -- Server version:               8.0.30 - MySQL Community Server - GPL
 -- Server OS:                    Win64
--- HeidiSQL Version:             12.1.0.6537
+-- HeidiSQL Version:             12.8.0.6908
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -301,9 +301,11 @@ CREATE TABLE IF NOT EXISTS `profile_comments` (
   KEY `profile_comments_commenter_id_foreign` (`commenter_id`),
   CONSTRAINT `profile_comments_commenter_id_foreign` FOREIGN KEY (`commenter_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   CONSTRAINT `profile_comments_profile_user_id_foreign` FOREIGN KEY (`profile_user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table mediaverse.profile_comments: ~0 rows (approximately)
+INSERT INTO `profile_comments` (`id`, `profile_user_id`, `commenter_id`, `body`, `created_at`, `updated_at`) VALUES
+	(1, 2, 2, 'test', '2026-09-26 07:39:04', '2026-09-26 07:39:04');
 
 -- Dumping structure for table mediaverse.reviews
 CREATE TABLE IF NOT EXISTS `reviews` (
@@ -319,9 +321,9 @@ CREATE TABLE IF NOT EXISTS `reviews` (
   KEY `reviews_media_id_foreign` (`media_id`),
   CONSTRAINT `reviews_media_id_foreign` FOREIGN KEY (`media_id`) REFERENCES `media` (`id`) ON DELETE CASCADE,
   CONSTRAINT `reviews_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table mediaverse.reviews: ~13 rows (approximately)
+-- Dumping data for table mediaverse.reviews: ~14 rows (approximately)
 INSERT INTO `reviews` (`id`, `user_id`, `media_id`, `rating`, `review_text`, `created_at`, `updated_at`) VALUES
 	(1, 1, 1, 9, 'OG anime 2nd', '2026-07-14 22:02:51', '2026-07-14 22:03:07'),
 	(2, 2, 1, 7, 'Review dummy dari admin untuk keperluan testing tampilan rating.', '2026-07-14 22:46:59', '2026-07-14 22:46:59'),
@@ -342,7 +344,8 @@ INSERT INTO `reviews` (`id`, `user_id`, `media_id`, `rating`, `review_text`, `cr
 	(17, 4, 10, 9, 'Beautiful', '2026-07-17 10:31:04', '2026-07-17 10:31:04'),
 	(18, 2, 22, 10, 'In the name of Samurai! ..... "Son of battlecry"', '2026-07-17 19:56:48', '2026-07-17 19:56:48'),
 	(19, 1, 10, 10, '"What\'s is love" god damn, broo', '2026-07-17 23:52:44', '2026-07-17 23:52:44'),
-	(20, 2, 23, 10, 'Peak; Gate , plot twist at its PEAK', '2026-07-20 04:37:17', '2026-07-20 04:37:17');
+	(20, 2, 23, 10, 'Peak; Gate , plot twist at its PEAK', '2026-07-20 04:37:17', '2026-07-20 04:37:17'),
+	(21, 4, 22, 8, 'such an absurd show...but still worth i would say', '2026-11-02 19:59:01', '2026-11-02 19:59:01');
 
 -- Dumping structure for table mediaverse.sessions
 CREATE TABLE IF NOT EXISTS `sessions` (
@@ -357,11 +360,15 @@ CREATE TABLE IF NOT EXISTS `sessions` (
   KEY `sessions_last_activity_index` (`last_activity`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Dumping data for table mediaverse.sessions: ~3 rows (approximately)
+-- Dumping data for table mediaverse.sessions: ~7 rows (approximately)
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-	('T6WlleQkEpH5ZRtP9Xso2rJbJEWxfg5ExIHD2Jng', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJNSTJWM2FsRWRyZXM4cWpJa2l3VXlkeFRDUU8yR1lac2RTdXllbHJkIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL21lZGlhdmVyc2UudGVzdCIsInJvdXRlIjoiaG9tZSJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX19', 1784549014),
-	('WrhCBjQoCajnyJuRjY7H8n5e2nNeJVR7xwlCMjAf', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJjMkVNaEtNU1JvQW80bUtuZDdRUXAzQ2poZ1Jlc05SVUlPWFo2cmpCIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL21lZGlhdmVyc2UudGVzdFwvbWVkaWFcL3ByaW5jZXNzLW1vbm9ub2tlIiwicm91dGUiOiJtZWRpYS5zaG93In0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjJ9', 1784551300),
-	('zv6emaS3oTeEE17aH3ArBeNFCwIfZX9uamIoCB9y', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJ4Z2xUSzI0WEZGQWVEV0Q1YzYwbUpXOHNxOERUZmljZ0MxRDJ4cEpjIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL21lZGlhdmVyc2UudGVzdCIsInJvdXRlIjoiaG9tZSJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX19', 1784549014);
+	('2lsR0LZfGD4LBPIKGjDRB9LAlATWzmJnRfDQIWBz', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJFYVJ5M0RQdFZmUkhORHN6V1kyYkZoN0ZhV3JyQnJvaHdjTG9zTjBvIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvbWVkaWF2ZXJzZS50ZXN0Iiwicm91dGUiOiJob21lIn19', 1792349873),
+	('9vvjJ8JZ2QRMFyMx3Fq4M2R3YeEd0xUw26KBG00P', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJHVjV3SFVhd1l2cGZEV0FuNnRZZEdYU1hLTFpJVWQ3U2Y5UUp4R08zIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL21lZGlhdmVyc2UudGVzdCIsInJvdXRlIjoiaG9tZSJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX19', 1792432642),
+	('fHbWbMsK6mvglQRdJKJBQL23Dxkam84u8lcTSRb0', 4, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI4MzRkMFdSYlloT0pCYVN3ZFo4UUQ4cjRNRzExVk9FVzMxbkxUcEliIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL21lZGlhdmVyc2UudGVzdFwvZGFzaGJvYXJkIiwicm91dGUiOiJkYXNoYm9hcmQifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6NH0=', 1793678385),
+	('htNWRCDjjHadOfsR2vRIViyOuaf2FrO739RR2Z2R', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI5VE5lNWtIRHB0cTRMN2JSVWhJUlRrVzQ5QWFtQXAwV0pmZWdXVEtkIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9tZWRpYVwvdmlvbGV0LWV2ZXJnYXJkZW4iLCJyb3V0ZSI6Im1lZGlhLnNob3cifSwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6Mn0=', 1792813875),
+	('nmRFCJZKFctEbMD2BJetHH1n3aOpldpbjaplKjLg', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJCTzdVWjJNTmZQd2NxN3N2NGJ0VlVjTXdBd1hYbVdkRjE4TmpqOUdjIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=', 1792432642),
+	('rAUgX1nsQKZfvtn7OD8OJN6GhEbsg0SZY74iYYCU', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJTSVJtNlZpRFZISkJkSWp6TFoyZFZIbmhBcVhwVjliMDZvZ2d0RGp1IiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=', 1792432671),
+	('w5foGB9p0AQgsKEMJiNf1rrOGtogd2VeqXbivWn2', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJZeUFlYzhBUDJOcXVkdjRIMUF1QmtxWUZ6RVV2S3lNWGRHQmVrNm11IiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDAiLCJyb3V0ZSI6ImhvbWUifX0=', 1792348762);
 
 -- Dumping structure for table mediaverse.studios
 CREATE TABLE IF NOT EXISTS `studios` (
@@ -406,8 +413,8 @@ CREATE TABLE IF NOT EXISTS `users` (
 -- Dumping data for table mediaverse.users: ~4 rows (approximately)
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `role`, `is_active`, `avatar_path`, `remember_token`, `created_at`, `updated_at`) VALUES
 	(1, 'Ane Pro', 'aneproplayer@gmail.com', NULL, '$2y$12$K3DGY6hTsM4jLvWRADWNLO.ZY9FayjiKbPgeJ6P8NeFcChv7lc6EW', 'user', 1, NULL, 'jKv6sCL673fkRHooLB9uwVYUrMP4oWuR1BpqsnJ17rbgm4pffIoMY2gzBTH4', '2026-07-11 23:12:05', '2026-07-16 05:56:01'),
-	(2, 'MediaVerse Super Admin', 'admin@mediaverse.test', '2026-07-12 23:33:17', '$2y$12$cm81vFp22JDNdxQ2vNR0eetXIEYNGxykMqACVz1BQykOk5Ca1vNce', 'absolute_admin', 1, 'avatars/BM4zGFD9pNNnViOhFnzsT9e84Ej2SzfmOCPAU4GR.jpg', NULL, '2026-07-12 23:33:18', '2026-07-18 02:37:45'),
-	(3, 'Test Admin', 'testadmin@mediaverse.test', NULL, '$2y$12$hOfjpELQPLUcB9l7ZXrgIunuccyiA2x.qRv9esRg.KouCYQReto4.', 'admin', 1, NULL, NULL, '2026-07-13 19:15:54', '2026-07-15 23:18:05'),
+	(2, 'MediaVerse Super Admin', 'admin@mediaverse.test', '2026-07-12 23:33:17', '$2y$12$cm81vFp22JDNdxQ2vNR0eetXIEYNGxykMqACVz1BQykOk5Ca1vNce', 'absolute_admin', 1, 'avatars/BM4zGFD9pNNnViOhFnzsT9e84Ej2SzfmOCPAU4GR.jpg', 'Wvy9HPhRcSNO0lXinoBwADyaTvsQRqfKoPvGZQ3W83iL7Yx19wWTdATGQGNJ', '2026-07-12 23:33:18', '2026-07-18 02:37:45'),
+	(3, 'Test Admin', 'testadmin@mediaverse.test', NULL, '$2y$12$hOfjpELQPLUcB9l7ZXrgIunuccyiA2x.qRv9esRg.KouCYQReto4.', 'admin', 1, NULL, NULL, '2026-07-13 19:15:54', '2026-09-26 07:41:27'),
 	(4, 'Ane Gege', 'anegegelurr@gmail.com', NULL, '$2y$12$pRBT07DeP7eucoh2/Qn3vOgMYp/BWxKzwZBk1QZS6A/bvzCvls1NW', 'user', 1, 'avatars/mSFGpmR5hNb7H3L0IjtvGKMWvhJdJIQil4j1FPXp.jpg', NULL, '2026-07-16 05:23:38', '2026-07-18 02:45:29');
 
 -- Dumping structure for table mediaverse.watchlists
